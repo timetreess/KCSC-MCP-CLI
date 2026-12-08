@@ -48,7 +48,9 @@ export const checkApplicabilityInputSchema = z.object({
 });
 
 export const verifyCitationInputSchema = z.object({
-  text: z.string().min(1).describe("Text or Markdown content containing possible standard citations.")
+  text: z.string().min(1).describe("Text or Markdown content containing possible standard citations. A clause written right after the code (e.g. KDS 11 50 15 4.2.3, KDS 21 30 00 3.3.8(3), KDS 21 30 00 표 3.2-1) is checked against the document body."),
+  check_clauses: z.boolean().optional().describe("Fetch document bodies to confirm cited clauses exist. Defaults to true."),
+  max_documents: z.number().int().min(1).max(20).optional().describe("Maximum distinct documents fetched for clause checks. Defaults to 10.")
 });
 
 const confidenceSchema = z.enum(["원문 직접 근거", "관련 조항 추론", "근거 미확인"]);
@@ -145,8 +147,26 @@ const citationVerificationSchema = z.object({
   apiCode: z.string(),
   codeType: z.string(),
   normalized: z.string(),
+  clause: z.object({
+    raw: z.string(),
+    kind: z.enum(["clause", "table", "figure"]),
+    number: z.string(),
+    paragraph: z.string().optional(),
+    label: z.string()
+  }).optional(),
+  context: z.string(),
   exists: z.boolean(),
   standard: standardSummarySchema.optional(),
+  verificationLevel: z.enum(["code-not-found", "code-only", "clause-unchecked", "clause-not-found", "clause-found"]),
+  clauseCheck: z.object({
+    status: z.enum(["found", "not-found", "unchecked"]),
+    reason: z.string().optional(),
+    title: z.string().optional(),
+    matchedLabels: z.array(z.string()).optional(),
+    excerpt: z.string().optional(),
+    truncated: z.boolean().optional()
+  }).optional(),
+  contentMatch: z.literal("not-evaluated"),
   message: z.string()
 });
 

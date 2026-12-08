@@ -14,6 +14,15 @@ This unreleased major version groups the public contract changes made since 1.0.
 
 ### Added
 
+- `verify_citation` / `kcsc verify` now check clauses, not only codes. A clause, paragraph, table or figure written
+  right after the code (`KDS 11 50 15 4.2.3`, `KDS 21 30 00 3.3.8(3)`, `KDS 21 30 00 표 3.2-1`) is looked up in the
+  current CodeViewer body. Each citation carries `verificationLevel` (`code-not-found`, `code-only`,
+  `clause-unchecked`, `clause-not-found`, `clause-found`), `clauseCheck` (title, matched labels, excerpt),
+  the citing `context`, and `contentMatch: "not-evaluated"`. Before this, a made-up clause such as
+  `KDS 21 30 00 1.9.99` passed because only the code was checked. New inputs: `check_clauses` (default true) and
+  `max_documents` (default 10); CLI flag `--no-clauses`. Numbers followed by a unit or comparison word
+  (`1.5배 이상`, `1.2 m`) are not read as clauses.
+
 - Remote Streamable HTTP endpoint (`src/http/handler.ts`, `kcsc-mcp-http`) and Vercel deployment config so the tools can be added to Claude on the web as a custom connector. Each request carries its own KCSC key via `?key=` or the `x-kcsc-api-key` header; keyless requests are rejected with 401.
 
 - `ClauseFinder.findClauseWithDiagnostics()` returns `{ clauses, failures, searchScope, searchedCodes, scopeNote }`.

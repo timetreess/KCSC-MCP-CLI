@@ -62,6 +62,18 @@ describe("registerKcscTools", () => {
     expect(result?.content[0]?.type).toBe("text");
   });
 
+  it("verify_citation checks cited clauses against the document body", async () => {
+    const fetchFn: FetchLike = async (url) => ({ ok: true, status: 200, statusText: "OK", json: async () => url.includes("CodeList") ? codeListFixture : kdsViewerFixture });
+    const client = new KcscClient({ apiKey: "test-secret", fetchFn });
+    const { registrar, tools } = captureTools();
+    registerKcscTools(registrar, { createService: () => new StandardsService(client), createClient: () => client });
+    const verifyTool = tools.find((tool) => tool.name === "verify_citation");
+    const result = await verifyTool?.handler({ text: "KDS 11 10 05 4.5(1) 및 KDS 11 10 05 1.9.99" });
+    const citations = result?.structuredContent?.citations as readonly { verificationLevel: string }[];
+    expect(result?.isError).not.toBe(true);
+    expect(citations.map((citation) => citation.verificationLevel)).toEqual(["clause-found", "clause-not-found"]);
+  });
+
   it("returns a compact get_standard payload without duplicating the document in text content", async () => {
     const { registrar, tools } = captureTools();
     registerKcscTools(registrar, {
