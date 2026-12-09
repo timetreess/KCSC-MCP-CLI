@@ -18,6 +18,12 @@ The CLI and MCP server use the same core services. The MCP input uses `standard_
 
 Each KCSC request has a 15-second deadline that covers both response headers and JSON body parsing. A caller cancellation also stops waiting for the body. `find_clause` has a separate 30-second total budget; candidates not read before the budget expires appear in `failures`.
 
+Concurrent callers share one in-flight request for the same CodeList or document. One caller cancelling does not cancel the request for the others; the upstream request is aborted when the last waiting caller cancels.
+
+## Caching
+
+CodeList and CodeViewer responses are reused for 10 minutes (up to 100 documents). Errors are never cached. `search_standard`, `search_standard_dual`, `latest_check`, and `verify_citation` include `metadataFetchedAt`, the ISO time the CodeList they used was fetched from KCSC. The remote HTTP endpoint shares one cache across all requests in a function instance; API keys are not kept.
+
 Timeout, cancellation, transport, HTTP, invalid-JSON, and invalid-response errors remain distinct. A malformed response is not converted into an empty result.
 
 ## `get_standard` response

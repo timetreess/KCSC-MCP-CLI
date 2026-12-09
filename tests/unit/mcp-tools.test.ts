@@ -101,6 +101,22 @@ describe("registerKcscTools", () => {
     expect(result?.content[0]?.type === "text" ? result.content[0].text : "").toContain("missing key");
   });
 
+  it("reports when the CodeList behind metadata answers was fetched", async () => {
+    const client = new KcscClient({
+      apiKey: "test-secret",
+      now: () => Date.UTC(2026, 11, 9, 1, 2, 3),
+      fetchFn: async (url) => ({ ok: true, status: 200, statusText: "OK", json: async () => (url.includes("CodeList") ? codeListFixture : kdsViewerFixture) })
+    });
+    const { registrar, tools } = captureTools();
+    registerKcscTools(registrar, { createService: () => new StandardsService(client), createClient: () => client });
+    const expected = "2026-12-09T01:02:03.000Z";
+
+    for (const [name, input] of [["search_standard", { query: "지반" }], ["latest_check", { code: "KDS111005" }], ["verify_citation", { text: "KDS 11 10 05" }]] as const) {
+      const result = await tools.find((tool) => tool.name === name)?.handler(input);
+      expect(result?.structuredContent?.metadataFetchedAt, name).toBe(expected);
+    }
+  });
+
   it("forwards MCP cancellation signals through every tool", async () => {
     const requests = [
       { name: "search_standard", input: { query: "지반" } },

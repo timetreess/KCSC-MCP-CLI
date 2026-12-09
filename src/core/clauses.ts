@@ -30,6 +30,22 @@ export class ClauseSearchError extends Error {
 
 export const DEFAULT_CLAUSE_SEARCH_BUDGET_MS = 30_000;
 export const DEFAULT_CLAUSE_CANDIDATE_LIMIT = 5;
+const CANDIDATE_FETCH_CONCURRENCY = 4;
+
+/** Runs `task` over `items` with at most `limit` in flight and returns results in input order. */
+async function mapWithConcurrency<T, R>(items: readonly T[], limit: number, task: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      results[index] = await task(items[index] as T);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
 
 export interface ClauseFinderOptions {
   /**
@@ -101,16 +117,17 @@ export class ClauseFinder {
       const documents: StandardDocument[] = [];
       const failures: ClauseRetrievalFailure[] = [];
 
-      for (const candidate of candidates) {
+      // Candidates are read concurrently: read one after another, five cold documents could take
+      // longer than the whole search budget, and later candidates were reported as budget failures.
+      const outcomes = await mapWithConcurrency(candidates, CANDIDATE_FETCH_CONCURRENCY, async (candidate) => {
         if (options.signal?.aborted) {
           throw new KcscClientError("KCSC OpenAPI request was cancelled by the caller.", "cancelled");
         }
         if (this.budgetExpired(controller, deadline)) {
-          failures.push({ code: candidate.code, message: this.budgetMessage() });
-          continue;
+          return { failure: { code: candidate.code, message: this.budgetMessage() } };
         }
         try {
-          documents.push(await this.standards.getStandard(candidate.code, { signal: controller.signal }));
+          return { document: await this.standards.getStandard(candidate.code, { signal: controller.signal }) };
         } catch (error) {
           if (!(error instanceof KcscClientError) && !(error instanceof StandardsServiceError)) {
             throw error;
@@ -118,7 +135,14 @@ export class ClauseFinder {
           if (options.signal?.aborted) {
             throw error;
           }
-          failures.push({ code: candidate.code, message: controller.signal.aborted ? this.budgetMessage() : error.message });
+          return { failure: { code: candidate.code, message: controller.signal.aborted ? this.budgetMessage() : error.message } };
+        }
+      });
+      for (const outcome of outcomes) {
+        if ("document" in outcome) {
+          documents.push(outcome.document);
+        } else {
+          failures.push(outcome.failure);
         }
       }
 

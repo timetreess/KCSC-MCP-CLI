@@ -102,7 +102,11 @@ describe("metadata snapshot reuse", () => {
 });
 
 describe("metadata request sharing", () => {
-  it("keeps caller-cancellable metadata reads out of the shared request", async () => {
+  /**
+   * MCP passes an abort signal on every tool call. Keeping signalled reads out of the shared request
+   * meant no MCP call ever shared one, and concurrent agents timed out against KCSC.
+   */
+  it("shares one request between callers that carry abort signals", async () => {
     let calls = 0;
     const client = new KcscClient({
       apiKey: "test-secret",
@@ -111,10 +115,148 @@ describe("metadata request sharing", () => {
         return ok(codeListFixture);
       }
     });
+
+    await Promise.all([
+      client.fetchCodeList({ signal: new AbortController().signal }),
+      client.fetchCodeList({ signal: new AbortController().signal }),
+      client.fetchCodeList()
+    ]);
+    expect(calls).toBe(1);
+  });
+
+  it("keeps the shared request running when one of several callers aborts", async () => {
+    let upstream: AbortSignal | undefined;
+    let release: (() => void) | undefined;
+    const client = new KcscClient({
+      apiKey: "test-secret",
+      fetchFn: (_url, init) => {
+        upstream = init?.signal;
+        return new Promise((resolve) => {
+          release = () => resolve(ok(codeListFixture));
+        });
+      }
+    });
+    const leaving = new AbortController();
+
+    const left = client.fetchCodeList({ signal: leaving.signal }).catch((caught: unknown) => caught);
+    const staying = client.fetchCodeList({ signal: new AbortController().signal });
+    leaving.abort();
+    expect(((await left) as KcscClientError).reason).toBe("cancelled");
+    expect(upstream?.aborted).toBe(false);
+
+    release?.();
+    expect((await staying).length).toBe(codeListFixture.length);
+  });
+
+  it("aborts upstream when the last caller leaves, and starts fresh for the next caller", async () => {
+    const signals: AbortSignal[] = [];
+    const client = new KcscClient({
+      apiKey: "test-secret",
+      fetchFn: (_url, init) => {
+        if (init?.signal) {
+          signals.push(init.signal);
+        }
+        if (signals.length === 1) {
+          return new Promise((_resolve, reject) => {
+            init?.signal?.addEventListener("abort", () => reject(new Error("aborted")), { once: true });
+          });
+        }
+        return Promise.resolve(ok(codeListFixture));
+      }
+    });
     const controller = new AbortController();
 
-    await Promise.all([client.fetchCodeList(), client.fetchCodeList({ signal: controller.signal })]);
+    const pending = client.fetchCodeList({ signal: controller.signal }).catch((caught: unknown) => caught);
+    controller.abort();
+    expect(((await pending) as KcscClientError).reason).toBe("cancelled");
+    expect(signals[0]?.aborted).toBe(true);
+
+    expect((await client.fetchCodeList()).length).toBe(codeListFixture.length);
+    expect(signals).toHaveLength(2);
+  });
+});
+
+describe("response cache", () => {
+  const countingClient = (options: { codeListTtlMs?: number; documentTtlMs?: number; documentCacheSize?: number; now?: () => number } = {}) => {
+    const urls: string[] = [];
+    const client = new KcscClient({
+      apiKey: "test-secret",
+      ...options,
+      fetchFn: async (url) => {
+        urls.push(url);
+        if (url.includes("/CodeList")) {
+          return ok(codeListFixture);
+        }
+        const code = url.split("/CodeViewer/")[1]?.split("?")[0]?.split("/")[1] ?? "";
+        return ok([{ ...kdsViewerFixture[0], code }]);
+      }
+    });
+    return { client, urls };
+  };
+
+  it("reuses the CodeList within its TTL and refetches after it", async () => {
+    let clock = 1_000_000;
+    const { client, urls } = countingClient({ codeListTtlMs: 60_000, now: () => clock });
+
+    await client.fetchCodeList();
+    clock += 59_999;
+    await client.fetchCodeList({ signal: new AbortController().signal });
+    expect(urls).toHaveLength(1);
+    expect(client.codeListFetchedAt).toBe(new Date(1_000_000).toISOString());
+
+    clock += 1;
+    await client.fetchCodeList();
+    expect(urls).toHaveLength(2);
+    expect(client.codeListFetchedAt).toBe(new Date(1_060_000).toISOString());
+  });
+
+  it("refetches every time when the TTL is 0", async () => {
+    const { client, urls } = countingClient({ codeListTtlMs: 0 });
+    await client.fetchCodeList();
+    await client.fetchCodeList();
+    expect(urls).toHaveLength(2);
+    expect(client.codeListFetchedAt).toBeUndefined();
+  });
+
+  it("caches documents per code and evicts the least recently used one", async () => {
+    const { client, urls } = countingClient({ documentCacheSize: 2 });
+
+    await client.fetchCodeViewer("KDS", "111005");
+    await client.fetchCodeViewer("KDS", "213000");
+    await client.fetchCodeViewer("KDS", "111005");
+    expect(urls).toHaveLength(2);
+
+    await client.fetchCodeViewer("KDS", "115015");
+    await client.fetchCodeViewer("KDS", "111005");
+    expect(urls).toHaveLength(3);
+    await client.fetchCodeViewer("KDS", "213000");
+    expect(urls).toHaveLength(4);
+  });
+
+  it("does not cache failures", async () => {
+    let calls = 0;
+    const client = new KcscClient({
+      apiKey: "test-secret",
+      fetchFn: async () => {
+        calls += 1;
+        if (calls === 1) {
+          return { ok: false, status: 503, statusText: "Unavailable", json: async () => ({}) };
+        }
+        return ok(codeListFixture);
+      }
+    });
+
+    await expect(client.fetchCodeList()).rejects.toThrow("HTTP 503");
+    expect((await client.fetchCodeList()).length).toBe(codeListFixture.length);
     expect(calls).toBe(2);
+  });
+
+  it("drops cached entries on clearCache", async () => {
+    const { client, urls } = countingClient();
+    await client.fetchCodeList();
+    client.clearCache();
+    await client.fetchCodeList();
+    expect(urls).toHaveLength(2);
   });
 });
 

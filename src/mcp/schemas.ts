@@ -170,9 +170,11 @@ const citationVerificationSchema = z.object({
   message: z.string()
 });
 
-export const resultsOutputSchema = z.object({ results: z.array(standardSummarySchema) });
+/** When the CodeList behind a metadata answer was fetched from KCSC. Answers may come from a cache up to 10 minutes old. */
+const metadataFetchedAtSchema = z.string().optional();
+export const resultsOutputSchema = z.object({ results: z.array(standardSummarySchema), metadataFetchedAt: metadataFetchedAtSchema });
 export const documentOutputSchema = z.object({ document: standardDocumentSchema });
-export const dualOutputSchema = z.object({ result: dualResultSchema });
+export const dualOutputSchema = z.object({ result: dualResultSchema, metadataFetchedAt: metadataFetchedAtSchema });
 export const clausesOutputSchema = z.object({
   clauses: z.array(clauseEvidenceSchema),
   failures: z.array(z.object({ code: z.string(), message: z.string() })).describe("Documents that could not be retrieved. A non-empty array means the search is incomplete, even if clauses is empty."),
@@ -180,6 +182,6 @@ export const clausesOutputSchema = z.object({
   searchedCodes: z.array(z.string()),
   scopeNote: z.string().optional()
 });
-export const latestOutputSchema = z.object({ result: latestResultSchema });
+export const latestOutputSchema = z.object({ result: latestResultSchema, metadataFetchedAt: metadataFetchedAtSchema });
 export const applicabilityOutputSchema = z.object({ result: applicabilityResultSchema });
-export const citationsOutputSchema = z.object({ citations: z.array(citationVerificationSchema) });
+export const citationsOutputSchema = z.object({ citations: z.array(citationVerificationSchema), metadataFetchedAt: metadataFetchedAtSchema });

@@ -36,7 +36,7 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
       try {
         const service = getStandardsService(dependencies);
         const results = await service.searchStandard(toSearchInput(input), extra?.signal ? { signal: extra.signal } : {});
-        return toToolResult({ results });
+        return toToolResult({ results, ...fetchedAt(service.metadataFetchedAt) });
       } catch (error) {
         return toToolError(error);
       }
@@ -94,7 +94,8 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
       try {
         const service = getStandardsService(dependencies);
         const result = await service.searchStandardDual(toSearchInput(input), extra?.signal ? { signal: extra.signal } : {});
-        return toToolResult({ result }, result);
+        const metadata = fetchedAt(service.metadataFetchedAt);
+        return toToolResult({ result, ...metadata }, { ...result, ...metadata });
       } catch (error) {
         return toToolError(error);
       }
@@ -145,7 +146,8 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
       try {
         const service = getStandardsService(dependencies);
         const result = await service.latestCheck(code, extra?.signal ? { signal: extra.signal } : {});
-        return toToolResult({ result }, result);
+        const metadata = fetchedAt(service.metadataFetchedAt);
+        return toToolResult({ result, ...metadata }, { ...result, ...metadata });
       } catch (error) {
         return toToolError(error);
       }
@@ -202,10 +204,14 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
             ...(extra?.signal ? { signal: extra.signal } : {})
           }
         );
-        return toToolResult({ citations });
+        return toToolResult({ citations, ...fetchedAt(client.codeListFetchedAt) });
       } catch (error) {
         return toToolError(error);
       }
     }
   );
+}
+
+function fetchedAt(value: string | undefined): { metadataFetchedAt?: string } {
+  return value ? { metadataFetchedAt: value } : {};
 }

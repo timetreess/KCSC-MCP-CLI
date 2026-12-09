@@ -69,6 +69,11 @@ export class StandardsServiceError extends Error {
 export class StandardsService {
   constructor(private readonly client: KcscClient) {}
 
+  /** When the CodeList behind metadata answers was fetched from KCSC (it may be served from cache). */
+  get metadataFetchedAt(): string | undefined {
+    return this.client.codeListFetchedAt;
+  }
+
   async searchStandard(input: SearchStandardInput, options: KcscRequestOptions = {}): Promise<readonly StandardSummary[]> {
     const query = input.query.trim();
     if (!query) {

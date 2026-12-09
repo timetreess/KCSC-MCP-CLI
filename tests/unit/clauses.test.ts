@@ -18,7 +18,8 @@ function finderWithFailures(allFailed = false): ClauseFinder {
 }
 
 it("stops candidate retrieval at the total search budget instead of waiting per candidate", async () => {
-  const metadata = Array.from({ length: 4 }, (_, index) => ({
+  // Six candidates with four read at a time: the last two start at 400 ms and run past the 500 ms budget.
+  const metadata = Array.from({ length: 6 }, (_, index) => ({
     codeType: "KDS",
     code: `11100${index}`,
     name: `기준 ${index} 되메우기`,
@@ -42,13 +43,43 @@ it("stops candidate retrieval at the total search budget instead of waiting per 
   );
 
   const started = Date.now();
-  const result = await finder.findClauseWithDiagnostics({ query: "되메우기", limit: 5 });
+  const result = await finder.findClauseWithDiagnostics({ query: "되메우기", limit: 5, candidateLimit: 6 });
   const elapsed = Date.now() - started;
 
   expect(elapsed).toBeLessThan(2_500);
+  expect(result.searchedCodes).toHaveLength(4);
   expect(result.failures.length).toBeGreaterThan(0);
   expect(result.failures.every((failure) => failure.message.includes("budget"))).toBe(true);
   expect(result.searchScope).toBe("candidates");
+});
+
+it("reads candidates concurrently so slow documents fit within the budget", async () => {
+  const metadata = Array.from({ length: 4 }, (_, index) => ({ codeType: "KDS", code: `11100${index}`, name: `기준 ${index} 되메우기`, version: "2025" }));
+  let inFlight = 0;
+  let peak = 0;
+  const finder = new ClauseFinder(
+    new StandardsService(new KcscClient({
+      apiKey: "test-secret",
+      fetchFn: async (url) => {
+        if (url.includes("CodeList")) {
+          return { ok: true, status: 200, statusText: "OK", json: async () => metadata };
+        }
+        inFlight += 1;
+        peak = Math.max(peak, inFlight);
+        await new Promise((done) => setTimeout(done, 300));
+        inFlight -= 1;
+        const apiCode = /CodeViewer\/KDS\/(\d{6})/.exec(url)?.[1] ?? "";
+        return { ok: true, status: 200, statusText: "OK", json: async () => [{ codeType: "KDS", code: apiCode, name: "기준", version: "2025", list: [{ sort: 1, title: "조항", label: "본문", contents: "<p>되메우기 다짐 기준</p>" }] }] };
+      }
+    })),
+    { totalTimeoutMs: 1_000 }
+  );
+
+  const result = await finder.findClauseWithDiagnostics({ query: "되메우기", limit: 5 });
+
+  expect(peak).toBe(4);
+  expect(result.failures).toHaveLength(0);
+  expect(result.searchedCodes).toHaveLength(4);
 });
 
 it("fails fast when the budget expires before any candidate is read", async () => {
