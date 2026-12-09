@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { KcscClient, type FetchLike } from "../api/kcsc-client.js";
+import { KcscClient, KcscResponseCache, type FetchLike } from "../api/kcsc-client.js";
 import { StandardsService } from "../core/standards.js";
 import { createKcscMcpServer } from "../mcp/create-server.js";
 
@@ -9,7 +9,18 @@ export interface RemoteHandlerOptions {
   /** Key used when a request carries none. Leave unset so that every caller must bring their own KCSC key. */
   readonly fallbackApiKey?: string | undefined;
   readonly fetchFn?: FetchLike;
+  /** Response cache shared by every request. Defaults to one cache per process. */
+  readonly cache?: KcscResponseCache;
 }
+
+/**
+ * KCSC standard data is public and the same whichever key fetched it, so all callers share one cache
+ * for the life of the function instance. Without it every POST downloaded the full CodeList again,
+ * and concurrent agents drove KCSC into timeouts. Keys are still not kept: the client that holds a
+ * key is discarded with its request. Trade-off: a caller with an invalid key is served whatever is
+ * already cached (at most 10 minutes old) without KCSC checking that key.
+ */
+const sharedCache = new KcscResponseCache();
 
 const KEY_QUERY_PARAMS = ["key", "kcsc_key", "apikey"] as const;
 const KEY_HEADERS = ["x-kcsc-api-key", "apikey"] as const;
@@ -53,7 +64,8 @@ async function readJsonBody(req: IncomingMessage & { body?: unknown }): Promise<
 
 /**
  * Stateless Streamable HTTP endpoint: each POST gets its own server and KCSC client bound to the
- * caller's key, so no key is shared across callers or kept between requests.
+ * caller's key, so no key is shared across callers or kept between requests. Responses are shared
+ * through the process-wide cache above.
  */
 export async function handleMcpRequest(req: IncomingMessage & { body?: unknown }, res: ServerResponse, options: RemoteHandlerOptions = {}): Promise<void> {
   if (req.method === "OPTIONS") {
@@ -88,7 +100,7 @@ export async function handleMcpRequest(req: IncomingMessage & { body?: unknown }
     return;
   }
 
-  const client = new KcscClient({ apiKey, ...(options.fetchFn ? { fetchFn: options.fetchFn } : {}) });
+  const client = new KcscClient({ apiKey, cache: options.cache ?? sharedCache, ...(options.fetchFn ? { fetchFn: options.fetchFn } : {}) });
   const service = new StandardsService(client);
   const server = createKcscMcpServer({ createService: () => service, createClient: () => client });
   const transport = new StreamableHTTPServerTransport({ enableJsonResponse: true }); // no sessionIdGenerator → stateless

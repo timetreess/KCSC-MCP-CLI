@@ -3,7 +3,7 @@
 import type { KcscListItem, ApplicabilityResult, ClauseEvidence, ClauseSearchScope, CitationVerification, LatestCheckResult, SearchStandardInput, StandardDocument, StandardDualResult, StandardSummary } from "../api/kcsc-types.js";
 import { ApplicabilityChecker } from "../core/applicability.js";
 import { ClauseFinder } from "../core/clauses.js";
-import { verifyCitations } from "../core/citations.js";
+import { verifyCitationsWithClauses } from "../core/citations.js";
 import { createKcscClient, createStandardsService } from "../core/service-factory.js";
 import { buildSearchInputFromOptions, parseLimit, parseProjectType, parseWorkType } from "../core/validators.js";
 import type { StandardsService } from "../core/standards.js";
@@ -36,7 +36,7 @@ const CLI_OPTIONS: Readonly<Record<string, readonly string[]>> = {
   clause: ["type", "specialty", "project", "work", "limit", "candidate-limit", "code", "json", "help", "version"],
   applicable: ["project", "work", "json", "help", "version"],
   latest: ["json", "help", "version"],
-  verify: ["text", "json", "help", "version"]
+  verify: ["text", "no-clauses", "json", "help", "version"]
 };
 
 export async function runCli(args: readonly string[], io: CliIo = { stdout: process.stdout, stderr: process.stderr }, dependencies: CliDependencies = {}): Promise<number> {
@@ -147,7 +147,9 @@ export async function runCli(args: readonly string[], io: CliIo = { stdout: proc
         throw new Error("verify requires a Markdown/text file path or --text input.");
       }
       const metadata = await fetchMetadata();
-      const verifications = verifyCitations(text, metadata);
+      const verifications = await verifyCitationsWithClauses(text, metadata, (code) => service.getStandard(code), {
+        ...(parsed.options["no-clauses"] === "true" ? { checkClauses: false } : {})
+      });
       writeCliOutput(io, { citations: verifications }, formatCitationVerifications(verifications), parsed.options.json === "true");
       return 0;
     }
@@ -185,7 +187,7 @@ export function parseArgs(args: readonly string[]): ParsedCli {
         continue;
       }
       const next = rest[index + 1];
-      if (["help", "version", "json"].includes(key)) {
+      if (["help", "version", "json", "no-clauses"].includes(key)) {
         options[key] = "true";
       } else if (next && !next.startsWith("--")) {
         options[key] = next;
@@ -348,6 +350,14 @@ function formatApplicability(result: ApplicabilityResult): string {
   ].filter((line): line is string => typeof line === "string").join("\n") + "\n";
 }
 
+const VERIFICATION_LEVEL_LABELS: Readonly<Record<CitationVerification["verificationLevel"], string>> = {
+  "code-not-found": "기준 코드 없음",
+  "code-only": "기준 코드만 확인 (조항 번호 미기재)",
+  "clause-unchecked": "조항 미확인 (본문 조회 안 함/실패)",
+  "clause-not-found": "조항 없음 (현행 본문에 해당 조항 없음)",
+  "clause-found": "조항 존재 확인"
+};
+
 function formatCitationVerifications(verifications: readonly CitationVerification[]): string {
   if (verifications.length === 0) {
     return "검증 가능한 KDS/KCS/전문시방서 코드 인용을 찾지 못했습니다.\n";
@@ -357,7 +367,13 @@ function formatCitationVerifications(verifications: readonly CitationVerificatio
     `## ${verification.normalized}`,
     `- 원문 인용: ${verification.raw}`,
     `- 존재 여부: ${verification.exists ? "확인됨" : "미확인"}`,
+    verification.clause ? `- 인용 조항: ${verification.clause.label}` : undefined,
+    `- 검증 수준: ${VERIFICATION_LEVEL_LABELS[verification.verificationLevel]}`,
     verification.standard ? `- 기준명: ${verification.standard.name}` : undefined,
+    verification.clauseCheck?.title ? `- 조항 제목: ${verification.clauseCheck.title}` : undefined,
+    verification.clauseCheck?.excerpt ? `- 조항 본문(발췌): ${verification.clauseCheck.excerpt}` : undefined,
+    `- 인용 문맥: ${verification.context}`,
+    "- 내용 일치: 판정하지 않음 (인용 문맥과 조항 본문을 직접 대조)",
     verification.standard ? `- 개정일: ${verification.standard.updateDate ?? verification.standard.version ?? "미확인"}` : undefined,
     verification.standard ? `- 출처 URL: ${verification.standard.sourceUrl}` : undefined,
     `- 메시지: ${verification.message}`
@@ -373,7 +389,7 @@ function helpText(command?: string): string {
       clause: 'Usage: kcsc clause "<query>" [--code "<standard-code>"] [--limit 10] [--candidate-limit 5] [--json]',
       applicable: 'Usage: kcsc applicable "<standard-code>" [--project road] [--work earthwork] [--json]',
       latest: 'Usage: kcsc latest "<standard-code>" [--json]',
-      verify: 'Usage: kcsc verify <file> | kcsc verify --text "<text>" [--json]'
+      verify: 'Usage: kcsc verify <file> | kcsc verify --text "<text>" [--no-clauses] [--json]'
     };
     return `${usage[command]}\n`;
   }

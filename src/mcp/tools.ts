@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { ApplicabilityChecker } from "../core/applicability.js";
 import { ClauseFinder } from "../core/clauses.js";
-import { verifyCitations } from "../core/citations.js";
+import { verifyCitationsWithClauses } from "../core/citations.js";
 import { getKcscClient, getStandardsService, toSearchInput, toToolError, toToolResult, type KcscToolDependencies } from "./handlers.js";
 import {
   applicabilityOutputSchema,
@@ -36,7 +36,7 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
       try {
         const service = getStandardsService(dependencies);
         const results = await service.searchStandard(toSearchInput(input), extra?.signal ? { signal: extra.signal } : {});
-        return toToolResult({ results });
+        return toToolResult({ results, ...fetchedAt(service.metadataFetchedAt) });
       } catch (error) {
         return toToolError(error);
       }
@@ -94,7 +94,8 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
       try {
         const service = getStandardsService(dependencies);
         const result = await service.searchStandardDual(toSearchInput(input), extra?.signal ? { signal: extra.signal } : {});
-        return toToolResult({ result }, result);
+        const metadata = fetchedAt(service.metadataFetchedAt);
+        return toToolResult({ result, ...metadata }, { ...result, ...metadata });
       } catch (error) {
         return toToolError(error);
       }
@@ -145,7 +146,8 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
       try {
         const service = getStandardsService(dependencies);
         const result = await service.latestCheck(code, extra?.signal ? { signal: extra.signal } : {});
-        return toToolResult({ result }, result);
+        const metadata = fetchedAt(service.metadataFetchedAt);
+        return toToolResult({ result, ...metadata }, { ...result, ...metadata });
       } catch (error) {
         return toToolError(error);
       }
@@ -182,20 +184,34 @@ export function registerKcscTools(server: KcscToolRegistrar, dependencies: KcscT
     "verify_citation",
     {
       title: "Verify Standard Citations",
-      description: "Extract and verify KDS/KCS/specialty standard code citations from text against current KCSC CodeList metadata.",
+      description: "Verify KDS/KCS/specialty citations in two stages: the code exists in current KCSC metadata, and a clause/paragraph/table cited right after the code exists in the current document body. Read verificationLevel: only 'clause-found' confirms a clause; 'code-only' confirms the code alone. contentMatch is always 'not-evaluated': compare each citation's context with clauseCheck.excerpt before relying on it.",
       inputSchema: verifyCitationInputSchema,
       outputSchema: citationsOutputSchema,
       annotations: { readOnlyHint: true }
     },
-    async ({ text }, extra) => {
+    async ({ text, check_clauses, max_documents }, extra) => {
       try {
+        const requestOptions = extra?.signal ? { signal: extra.signal } : {};
         const client = getKcscClient(dependencies);
-        const metadata = await client.fetchCodeList(extra?.signal ? { signal: extra.signal } : {});
-        const citations = verifyCitations(text, metadata);
-        return toToolResult({ citations });
+        const metadata = await client.fetchCodeList(requestOptions);
+        const citations = await verifyCitationsWithClauses(
+          text,
+          metadata,
+          (code) => getStandardsService(dependencies).getStandard(code, requestOptions),
+          {
+            ...(check_clauses !== undefined ? { checkClauses: check_clauses } : {}),
+            ...(max_documents !== undefined ? { maxDocuments: max_documents } : {}),
+            ...(extra?.signal ? { signal: extra.signal } : {})
+          }
+        );
+        return toToolResult({ citations, ...fetchedAt(client.codeListFetchedAt) });
       } catch (error) {
         return toToolError(error);
       }
     }
   );
+}
+
+function fetchedAt(value: string | undefined): { metadataFetchedAt?: string } {
+  return value ? { metadataFetchedAt: value } : {};
 }

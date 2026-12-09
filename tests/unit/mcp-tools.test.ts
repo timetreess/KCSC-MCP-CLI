@@ -62,6 +62,18 @@ describe("registerKcscTools", () => {
     expect(result?.content[0]?.type).toBe("text");
   });
 
+  it("verify_citation checks cited clauses against the document body", async () => {
+    const fetchFn: FetchLike = async (url) => ({ ok: true, status: 200, statusText: "OK", json: async () => url.includes("CodeList") ? codeListFixture : kdsViewerFixture });
+    const client = new KcscClient({ apiKey: "test-secret", fetchFn });
+    const { registrar, tools } = captureTools();
+    registerKcscTools(registrar, { createService: () => new StandardsService(client), createClient: () => client });
+    const verifyTool = tools.find((tool) => tool.name === "verify_citation");
+    const result = await verifyTool?.handler({ text: "KDS 11 10 05 4.5(1) 및 KDS 11 10 05 1.9.99" });
+    const citations = result?.structuredContent?.citations as readonly { verificationLevel: string }[];
+    expect(result?.isError).not.toBe(true);
+    expect(citations.map((citation) => citation.verificationLevel)).toEqual(["clause-found", "clause-not-found"]);
+  });
+
   it("returns a compact get_standard payload without duplicating the document in text content", async () => {
     const { registrar, tools } = captureTools();
     registerKcscTools(registrar, {
@@ -87,6 +99,22 @@ describe("registerKcscTools", () => {
     const result = await searchTool?.handler({ query: "터널" });
     expect(result?.isError).toBe(true);
     expect(result?.content[0]?.type === "text" ? result.content[0].text : "").toContain("missing key");
+  });
+
+  it("reports when the CodeList behind metadata answers was fetched", async () => {
+    const client = new KcscClient({
+      apiKey: "test-secret",
+      now: () => Date.UTC(2026, 11, 9, 1, 2, 3),
+      fetchFn: async (url) => ({ ok: true, status: 200, statusText: "OK", json: async () => (url.includes("CodeList") ? codeListFixture : kdsViewerFixture) })
+    });
+    const { registrar, tools } = captureTools();
+    registerKcscTools(registrar, { createService: () => new StandardsService(client), createClient: () => client });
+    const expected = "2026-12-09T01:02:03.000Z";
+
+    for (const [name, input] of [["search_standard", { query: "지반" }], ["latest_check", { code: "KDS111005" }], ["verify_citation", { text: "KDS 11 10 05" }]] as const) {
+      const result = await tools.find((tool) => tool.name === name)?.handler(input);
+      expect(result?.structuredContent?.metadataFetchedAt, name).toBe(expected);
+    }
   });
 
   it("forwards MCP cancellation signals through every tool", async () => {

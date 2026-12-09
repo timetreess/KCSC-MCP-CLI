@@ -95,7 +95,7 @@ MCP 서버는 다음 읽기 전용 도구를 제공합니다.
 1. 코드가 아닌 주제 질의는 `search_standard`부터 사용합니다.
 2. 설계와 시공을 모두 봐야 하면 `search_standard_dual`을 사용합니다.
 3. 인용하거나 단정하기 전에는 `get_standard` 또는 `find_clause`로 원문을 확인합니다.
-4. 사용자가 작성한 보고서나 AI 답변은 `verify_citation`으로 기준 코드 존재 여부를 점검합니다.
+4. 사용자가 작성한 보고서나 AI 답변은 `verify_citation`으로 점검합니다. 결과의 `verificationLevel`이 `clause-found`일 때만 조항이 존재하는 것이 확인된 것입니다. `code-only`는 기준 코드만 확인됐다는 뜻입니다. 인용 문장과 조항 본문의 내용이 맞는지는 도구가 판정하지 않으므로(`contentMatch: "not-evaluated"`), `context`와 `clauseCheck.excerpt`를 직접 대조해야 합니다.
 5. `latest_check` 결과를 “프로젝트에 적용된다”는 뜻으로 해석하지 않습니다.
 6. `check_applicability` 결과는 참고 의견이며, 계약문서 우선순위 판단으로 단정하지 않습니다.
 
@@ -115,6 +115,7 @@ kcsc applicable "KDS 11 10 05" --work geotechnical
 kcsc latest "KDS 11 10 05"
 kcsc verify ./report.md
 kcsc verify --text "KDS 11 10 05에 따른다"
+kcsc verify --text "KDS 21 30 00 3.3.8(3)에 따른다"   # 조항까지 본문 대조
 ```
 
 로컬 개발 환경에서 실행할 때는 다음을 사용합니다.

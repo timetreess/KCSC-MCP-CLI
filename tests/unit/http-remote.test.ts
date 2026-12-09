@@ -4,7 +4,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { afterEach, describe, expect, it } from "vitest";
-import type { FetchLike } from "../../src/api/kcsc-client.js";
+import { KcscResponseCache, type FetchLike } from "../../src/api/kcsc-client.js";
 import { handleMcpRequest } from "../../src/http/handler.js";
 import { codeListFixture, kdsViewerFixture } from "../fixtures/kcsc-fixtures.js";
 
@@ -17,7 +17,9 @@ const fakeKcsc: FetchLike = async (url) => {
 let server: Server | undefined;
 
 async function start(fallbackApiKey?: string): Promise<string> {
-  server = createServer((req, res) => void handleMcpRequest(req, res, { fallbackApiKey, fetchFn: fakeKcsc }));
+  // A fresh cache per test, so one test's responses do not hide another test's KCSC calls.
+  const cache = new KcscResponseCache();
+  server = createServer((req, res) => void handleMcpRequest(req, res, { fallbackApiKey, fetchFn: fakeKcsc, cache }));
   await new Promise<void>((resolve) => server?.listen(0, resolve));
   return `http://127.0.0.1:${(server.address() as AddressInfo).port}/mcp`;
 }
@@ -66,5 +68,29 @@ describe("remote Streamable HTTP endpoint", () => {
     } finally {
       await client.close();
     }
+  });
+
+  it("shares cached KCSC responses across requests without reusing the earlier caller's key", async () => {
+    const url = await start();
+    const first = new Client({ name: "remote-test", version: "1.0.0" });
+    await first.connect(new StreamableHTTPClientTransport(new URL(`${url}?key=first-key`)) as Transport);
+    try {
+      await first.callTool({ name: "search_standard", arguments: { query: "되메우기" } });
+    } finally {
+      await first.close();
+    }
+    expect(seenKeys).toEqual(["first-key"]);
+
+    const second = new Client({ name: "remote-test", version: "1.0.0" });
+    await second.connect(new StreamableHTTPClientTransport(new URL(`${url}?key=second-key`)) as Transport);
+    try {
+      const result = await second.callTool({ name: "search_standard", arguments: { query: "되메우기" } });
+      expect(result.isError).not.toBe(true);
+      await second.callTool({ name: "get_standard", arguments: { code: "KDS111005" } });
+    } finally {
+      await second.close();
+    }
+    // The CodeList came from cache; the document was fetched with the second caller's own key.
+    expect(seenKeys).toEqual(["first-key", "second-key"]);
   });
 });

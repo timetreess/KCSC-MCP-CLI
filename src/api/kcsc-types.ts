@@ -175,17 +175,58 @@ export interface StandardDualResult {
   readonly caveat: string;
 }
 
+export type CitationClauseKind = "clause" | "table" | "figure";
+
+export interface CitationClauseRef {
+  /** Clause text as written after the code, e.g. "4.2.3", "3.3.8(3)", "표 3.2-1". */
+  readonly raw: string;
+  readonly kind: CitationClauseKind;
+  /** Dotted clause number ("4.2.3") or table/figure number ("3.2-1"). */
+  readonly number: string;
+  /** Paragraph number inside a clause, e.g. "3" for "3.3.8 (3)". */
+  readonly paragraph?: string;
+  /** Normalized label, e.g. "4.2.3", "3.3.8 (3)", "표 3.2-1". */
+  readonly label: string;
+}
+
 export interface CitationMatch {
   readonly raw: string;
   readonly code: string;
   readonly apiCode: string;
   readonly codeType: StandardCodeType;
   readonly normalized: string;
+  readonly clause?: CitationClauseRef;
+  /** The surrounding sentence fragment, so the caller can compare the claim with the clause body. */
+  readonly context: string;
+}
+
+/**
+ * How far a citation was verified.
+ * - code-not-found: the standard code is not in current KCSC metadata.
+ * - code-only: the code exists; no clause number was cited, so nothing below the code was checked.
+ * - clause-unchecked: a clause was cited but its body was not fetched (disabled, limit reached, or fetch failed).
+ * - clause-not-found: the code exists but the cited clause/paragraph/table is not in the current document.
+ * - clause-found: the cited clause exists in the current document; see clauseCheck.excerpt.
+ */
+export type CitationVerificationLevel = "code-not-found" | "code-only" | "clause-unchecked" | "clause-not-found" | "clause-found";
+
+export interface CitationClauseCheck {
+  readonly status: "found" | "not-found" | "unchecked";
+  readonly reason?: string;
+  /** Section title that holds the clause, e.g. "3.3.8 지반앵커의 설계". */
+  readonly title?: string;
+  readonly matchedLabels?: readonly string[];
+  readonly excerpt?: string;
+  readonly truncated?: boolean;
 }
 
 export interface CitationVerification extends CitationMatch {
   readonly exists: boolean;
   readonly standard?: StandardSummary;
+  readonly verificationLevel: CitationVerificationLevel;
+  readonly clauseCheck?: CitationClauseCheck;
+  /** This tool never judges whether the citing sentence agrees with the clause body. */
+  readonly contentMatch: "not-evaluated";
   readonly message: string;
 }
 
