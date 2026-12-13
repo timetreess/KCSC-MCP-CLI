@@ -4,7 +4,37 @@
 
 ## 빠른 시작
 
-Node.js 20 이상이 필요합니다. npm 패키지는 아직 게시되지 않아 저장소에서 설치합니다.
+Node.js 20 이상이 필요합니다. npm에서 설치하면 `kcsc`, `kcsc-mcp`, `kcsc-mcp-http` 명령이 생깁니다.
+
+```bash
+npm install -g kcsc-standards-mcp
+```
+
+npm 패키지로 쓸 때는 API 키를 환경변수 `KCSC_API_KEY`로 전달하거나, `KCSC_ENV_FILE`에 `.env` 파일 경로를 지정합니다.
+
+```bash
+KCSC_API_KEY=발급받은_키 kcsc search "터널 방수"
+```
+
+MCP 클라이언트에는 다음 서버를 등록합니다. 전역 설치 없이 `npx`로 실행합니다.
+
+```json
+{
+  "mcpServers": {
+    "kcsc-standards": {
+      "command": "npx",
+      "args": ["-y", "-p", "kcsc-standards-mcp", "kcsc-mcp"],
+      "env": {
+        "KCSC_API_KEY": "발급받은_키"
+      }
+    }
+  }
+}
+```
+
+### 저장소에서 설치
+
+코드를 고치거나 게시 전 버전을 쓸 때는 저장소에서 빌드합니다.
 
 ```bash
 git clone https://github.com/timetreess/KCSC-MCP-CLI.git
@@ -36,7 +66,7 @@ node dist/src/cli/index.js search "터널 방수"
 - 분류경로: 설계기준 > 공통편 > 지반 설계기준
 ```
 
-MCP 클라이언트에는 저장소 경로를 실제 경로로 바꿔 다음 서버를 등록합니다.
+저장소에서 설치했다면 MCP 클라이언트에 저장소 경로를 실제 경로로 바꿔 다음 서버를 등록합니다.
 
 ```json
 {
@@ -110,12 +140,6 @@ AI에게 보고서 문장이나 검토의견 초안을 맡기면, 문장은 그�
 ### 5. 신입이나 타 공종 담당자가 기준 위치를 물어볼 때
 
 실무에서는 “그 기준 어디에 있나요?”라는 질문이 자주 나옵니다. 매번 선임자가 기억으로 답하거나 검색해서 링크를 던져주는 대신, 에이전트에게 기준 후보와 출처를 찾게 할 수 있습니다.
-
----
-
-## 배포 상태
-
-`kcsc-standards-mcp`는 npm에 아직 게시되지 않았습니다. npm 전역 설치나 `npx` 대신 위의 저장소 설치 절차를 사용하세요.
 
 ---
 
