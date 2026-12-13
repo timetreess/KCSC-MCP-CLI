@@ -1,0 +1,122 @@
+{
+ "A01": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "A02": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "A03": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "A04": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "A05": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "A06": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "A07": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "A08": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "A09": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "A10": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "B01": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B02": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B03": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B04": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B05": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B06": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B07": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "B08": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "B09": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "B10": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C01": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C02": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C03": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "C04": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C05": {
+  "X": "notool",
+  "Y": "tool"
+ },
+ "C06": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C07": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C08": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C09": {
+  "X": "tool",
+  "Y": "notool"
+ },
+ "C10": {
+  "X": "tool",
+  "Y": "notool"
+ }
+}
