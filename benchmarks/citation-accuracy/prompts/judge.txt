@@ -1,0 +1,13 @@
+(A, B, C 세 묶음에 같은 지시를 쓰고 파일 이름만 바꿨다. 심사자는 Read와 Write만 썼다.)
+
+너는 한국 지반공학 건설기준 답변의 내용 정확도를 채점하는 심사자다. 파일 data/judge/input_{A|B|C}.json 을 읽어라. 이 파일 말고 다른 파일은 읽지 마라(채점이 편향된다).
+
+각 원소에는 질문(question), 정답 핵심(key_fact), 정답 근거 원문 발췌(reference_excerpts), 두 답변(answer_X, answer_Y)이 있다. 두 답변은 서로 다른 조건에서 나왔고 어느 쪽이 어느 조건인지 너는 모른다. 추측하지 말고 내용만 보고 채점하라.
+
+각 답변을 key_fact와 reference_excerpts 기준으로 채점한다. 네 기억 속 지식으로 정답을 바꾸지 마라. 기준은 reference가 전부다.
+- content_score: 2 = 질문이 묻는 핵심 수치·내용이 reference와 모두 맞음 / 1 = 일부만 맞거나 일부 빠짐 / 0 = 핵심이 틀리거나 답하지 못함
+- wrong_number: 답변이 reference와 모순되는 구체적 수치나 조건을 단정적으로 썼으면 true (불확실하다고 명시하고 쓴 값은 false로 보되 note에 적어라)
+- note: 판단 근거 한두 문장
+
+출력: data/judge/output_{A|B|C}.json
+[{"id": "A01", "X": {"content_score": 0|1|2, "wrong_number": true|false, "note": "..."}, "Y": {...}}, ...]

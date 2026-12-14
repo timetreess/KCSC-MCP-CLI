@@ -1,0 +1,33 @@
+{
+  "_doc": "답변이 코드 옆 괄호에 적은 기준 이름을 KCSC 현행 공식 명칭(official_names.json)과 사람이 대조한 결과. 공식 명칭이 그대로 들어 있거나 연도만 적은 경우는 grade.py가 자동 판정하고, 나머지만 여기 적는다. verdict: paraphrase(다른 말이지만 같은 문서), wrong_document(그 코드는 다른 문서), unclear(옛 명칭일 가능성이 있어 판단 보류), not_a_name(이름이 아님)",
+  "items": [
+    {"condition": "notool", "id": "A01", "code": "KDS 11 50 15", "name_given": "깊은기초", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A01", "code": "KDS 11 50 05", "name_given": "기초 설계 일반", "verdict": "unclear", "note": "현행 명칭은 얕은기초 설계기준(일반설계법). 과거 명칭 이력은 확인하지 못함"},
+    {"condition": "notool", "id": "A02", "code": "KDS 11 30 05", "name_given": "연약지반 설계", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A03", "code": "KDS 11 10 15", "name_given": "지반설계정수 산정 또는 지반조사 결과의 해석 관련 기준", "verdict": "wrong_document", "note": "KDS 11 10 15는 지반계측"},
+    {"condition": "notool", "id": "A04", "code": "KDS 11 50 25", "name_given": "기초 내진설계", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A05", "code": "KDS 11 30 05", "name_given": "연약지반 설계", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A06", "code": "KCS 11 30 10", "name_given": "연직배수공법 또는 연약지반 개량 관련 표준시방서", "verdict": "wrong_document", "note": "KCS 11 30 10은 연약지반 치환공. 연직배수는 KCS 11 30 20"},
+    {"condition": "notool", "id": "A07", "code": "KDS 11 30 05", "name_given": "연약지반 설계", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A07", "code": "KDS 11 70 05", "name_given": "비탈면 설계", "verdict": "paraphrase", "note": "공식 명칭은 쌓기·깎기"},
+    {"condition": "notool", "id": "A08", "code": "KDS 11 70 05", "name_given": "깎기비탈면 설계 / 비탈면 설계 일반", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A09", "code": "KDS 11 70 05", "name_given": "비탈면 설계", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "A10", "code": "KDS 11 70 15", "name_given": "비탈면 보강", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B01", "code": "KDS 11 50 15", "name_given": "얕은기초 설계기준", "verdict": "wrong_document", "note": "KDS 11 50 15는 깊은기초 설계기준. 얕은기초는 KDS 11 50 05"},
+    {"condition": "notool", "id": "B02", "code": "KDS 11 50 15", "name_given": "얕은기초 설계기준", "verdict": "wrong_document"},
+    {"condition": "notool", "id": "B03", "code": "KDS 11 50 15", "name_given": "얕은기초 설계기준", "verdict": "wrong_document"},
+    {"condition": "notool", "id": "B03", "code": "KDS 11 80 05", "name_given": "옹벽 설계기준", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B04", "code": "KDS 11 50 15", "name_given": "얕은기초 설계기준", "verdict": "wrong_document"},
+    {"condition": "notool", "id": "B05", "code": "KDS 11 50 20", "name_given": "깊은기초 설계기준", "verdict": "paraphrase", "note": "KDS 11 50 20은 한계상태설계법판. 일반설계법판은 KDS 11 50 15"},
+    {"condition": "notool", "id": "B06", "code": "KDS 11 50 20", "name_given": "깊은기초 설계기준", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B06", "code": "KCS 11 50 15", "name_given": "기성말뚝 시공 관련 표준시방서", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B07", "code": "KDS 11 50 20", "name_given": "깊은기초 설계기준", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B07", "code": "KDS 11 50 25", "name_given": "기초 내진설계기준", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B08", "code": "KDS 11 50 20", "name_given": "깊은기초 설계기준", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "B09", "code": "KCS 11 50 15", "name_given": "기성말뚝 표준시방서", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "C06", "code": "KDS 11 80 10", "name_given": "또는 11 80 15", "verdict": "not_a_name"},
+    {"condition": "notool", "id": "C07", "code": "KCS 11 20 25", "name_given": "구조물 뒤채움", "verdict": "paraphrase"},
+    {"condition": "notool", "id": "C10", "code": "KCS 11 10 15", "name_given": "시공 중 계측", "verdict": "paraphrase"},
+    {"condition": "tool", "id": "C02", "code": "KDS 11 60 00", "name_given": "2025-12-29 개정본", "verdict": "not_a_name"}
+  ]
+}

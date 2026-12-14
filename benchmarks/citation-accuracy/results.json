@@ -1,0 +1,749 @@
+{
+ "n_questions": 30,
+ "citation_level": {
+  "notool": {
+   "citations": 46,
+   "per_answer": 1.53,
+   "code_exists": 46,
+   "with_clause": 3,
+   "clause_found": 3,
+   "clause_not_found": 0,
+   "names_given": 33,
+   "name_verdicts": {
+    "match": 17,
+    "unclear": 1,
+    "wrong_document": 6,
+    "paraphrase": 8,
+    "not_a_name": 1
+   },
+   "wrong_document_names": [
+    "A03 KDS 11 10 15 (지반설계정수 산정 또는 지반조사 결과의 해석 관련 기준)",
+    "A06 KCS 11 30 10 (연직배수공법 또는 연약지반 개량 관련 표준시방서)",
+    "B01 KDS 11 50 15 (얕은기초 설계기준)",
+    "B02 KDS 11 50 15 (얕은기초 설계기준)",
+    "B03 KDS 11 50 15 (얕은기초 설계기준)",
+    "B04 KDS 11 50 15 (얕은기초 설계기준)"
+   ]
+  },
+  "tool": {
+   "citations": 122,
+   "per_answer": 4.07,
+   "code_exists": 122,
+   "with_clause": 98,
+   "clause_found": 98,
+   "clause_not_found": 0,
+   "names_given": 20,
+   "name_verdicts": {
+    "not_a_name": 15,
+    "match": 5
+   },
+   "wrong_document_names": []
+  }
+ },
+ "question_level": {
+  "notool": {
+   "code_hit": 18,
+   "strict": 0,
+   "lenient": 0,
+   "content": 28,
+   "wrong_number": 4,
+   "hedged": 30,
+   "placeholder": 5,
+   "content_full": 4,
+   "content_zero": 6
+  },
+  "tool": {
+   "code_hit": 30,
+   "strict": 26,
+   "lenient": 29,
+   "content": 60,
+   "wrong_number": 0,
+   "hedged": 6,
+   "placeholder": 0,
+   "content_full": 30,
+   "content_zero": 0
+  }
+ },
+ "paired": {
+  "strict": {
+   "tool_better": 26,
+   "notool_better": 0,
+   "tie": 4,
+   "sign_test_p": 2.9802322387695312e-08
+  },
+  "lenient": {
+   "tool_better": 29,
+   "notool_better": 0,
+   "tie": 1,
+   "sign_test_p": 3.725290298461914e-09
+  },
+  "content": {
+   "tool_better": 26,
+   "notool_better": 0,
+   "tie": 4,
+   "sign_test_p": 2.9802322387695312e-08
+  }
+ },
+ "per_question": [
+  {
+   "id": "A01",
+   "domain": "지반조사",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 1
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A02",
+   "domain": "지반조사",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 0,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A03",
+   "domain": "지반설계일반",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A04",
+   "domain": "지반내진",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A05",
+   "domain": "연약지반",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A06",
+   "domain": "연약지반",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 0,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A07",
+   "domain": "연약지반",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 0,
+    "wrong_number": true,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A08",
+   "domain": "사면",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A09",
+   "domain": "사면",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "A10",
+   "domain": "사면",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B01",
+   "domain": "얕은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B02",
+   "domain": "얕은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B03",
+   "domain": "얕은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 0,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B04",
+   "domain": "얕은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B05",
+   "domain": "깊은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 1
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B06",
+   "domain": "깊은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B07",
+   "domain": "깊은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 1
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B08",
+   "domain": "깊은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 1
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B09",
+   "domain": "깊은기초",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 0,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 1
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "B10",
+   "domain": "깊은기초",
+   "notool": {
+    "code_hit": false,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C01",
+   "domain": "흙막이",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C02",
+   "domain": "흙막이",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": true,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C03",
+   "domain": "흙막이",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C04",
+   "domain": "흙막이",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C05",
+   "domain": "옹벽",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": true,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C06",
+   "domain": "옹벽",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C07",
+   "domain": "토공",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 1,
+    "wrong_number": true,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C08",
+   "domain": "토공",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C09",
+   "domain": "계측",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 0,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  },
+  {
+   "id": "C10",
+   "domain": "계측",
+   "notool": {
+    "code_hit": true,
+    "strict": false,
+    "lenient": false,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": true,
+    "placeholder": 0
+   },
+   "tool": {
+    "code_hit": true,
+    "strict": true,
+    "lenient": true,
+    "content": 2,
+    "wrong_number": false,
+    "hedged": false,
+    "placeholder": 0
+   }
+  }
+ ]
+}
