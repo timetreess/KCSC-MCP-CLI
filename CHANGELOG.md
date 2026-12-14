@@ -1,8 +1,8 @@
 # Changelog
 
-## 2.0.0 - Unreleased
+## 2.0.0 - 2026-12-14
 
-This unreleased major version groups the public contract changes made since 1.0.0.
+First release published to npm as `kcsc-standards-mcp`. This major version groups the public contract changes made since 1.0.0.
 
 ### Breaking
 
@@ -77,8 +77,10 @@ This unreleased major version groups the public contract changes made since 1.0.
 
 ### Security
 
-- Updated `@modelcontextprotocol/sdk` and Zod, and refreshed transitive dependencies. `npm audit`
-  reports no known vulnerabilities in production or development dependencies.
+- Updated `@modelcontextprotocol/sdk` and Zod, and refreshed transitive dependencies.
+- Updated `cross-spawn`, a dependency of the MCP SDK, from 7.0.6 to 7.1.2 to fix Windows command and argument
+  injection advisories (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). `npm audit --omit=dev`
+  reports no known vulnerabilities in production dependencies.
 
 ## 1.0.0 - 2026-05-05
 

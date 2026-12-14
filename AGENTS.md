@@ -10,7 +10,7 @@
 
 사용자가 이 레포를 설치하거나 활용해 달라고 하면, 에이전트는 다음을 목표로 작업합니다.
 
-1. npm 게시 전에는 저장소를 내려받아 설치하고 빌드한다.
+1. npm 패키지 `kcsc-standards-mcp`로 설치한다. 코드를 고쳐야 하면 저장소를 내려받아 빌드한다.
 2. 사용자의 MCP 클라이언트에 `kcsc-standards` 서버를 연결한다.
 3. `KCSC_API_KEY`를 안전하게 설정하도록 돕는다.
 4. 간단한 `kcsc search` 또는 MCP 도구 호출로 연결을 확인한다.
@@ -22,7 +22,31 @@
 
 ## 2. 설치 절차
 
-### 2.1 저장소에서 설치
+### 2.1 npm에서 설치
+
+```bash
+npm install -g kcsc-standards-mcp
+```
+
+Node.js `>=20`이 필요합니다. 설치하면 `kcsc`, `kcsc-mcp`, `kcsc-mcp-http` 명령이 생깁니다. API 키는 환경변수 `KCSC_API_KEY`로 전달하거나, `KCSC_ENV_FILE`에 `.env` 파일 경로를 지정합니다.
+
+MCP 클라이언트에는 `npx`로 등록합니다.
+
+```json
+{
+  "mcpServers": {
+    "kcsc-standards": {
+      "command": "npx",
+      "args": ["-y", "-p", "kcsc-standards-mcp", "kcsc-mcp"],
+      "env": {
+        "KCSC_API_KEY": "발급받은_키"
+      }
+    }
+  }
+}
+```
+
+### 2.2 저장소에서 설치
 
 ```bash
 git clone https://github.com/timetreess/KCSC-MCP-CLI.git
@@ -31,9 +55,9 @@ npm ci
 npm run build
 ```
 
-현재 `kcsc-standards-mcp` npm 패키지는 게시되지 않았습니다. Node.js `>=20`이 필요합니다. API 키는 저장소 루트 `.env`에 두거나 MCP 프로세스에 환경변수로 전달합니다.
+API 키는 저장소 루트 `.env`에 두거나 MCP 프로세스에 환경변수로 전달합니다.
 
-### 2.2 MCP 연결
+### 2.3 저장소 빌드를 MCP에 연결
 
 MCP 클라이언트 설정에서 빌드된 서버를 직접 실행합니다. 경로는 실제 저장소 위치로 바꿉니다.
 

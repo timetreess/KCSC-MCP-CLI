@@ -11,7 +11,7 @@ npm ci
 cp .env.example .env
 ```
 
-Set `KCSC_API_KEY` in the repository's `.env` for local API usage. The npm package is not published yet, so use this repository checkout. Unit tests use fixtures and do not require network access.
+Set `KCSC_API_KEY` in the repository's `.env` for local API usage. Unit tests use fixtures and do not require network access.
 
 ## Scripts
 
