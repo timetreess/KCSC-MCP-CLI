@@ -16,30 +16,39 @@ import { pathToFileURL } from "node:url";
 const snapshotUrl = new URL("./snapshot/kcsc-2026-12-18.json", import.meta.url);
 const snapshot = JSON.parse(await readFile(snapshotUrl, "utf8"));
 const cliPath = resolve(process.env.KCSC_DEMO_CLI ?? "dist/src/cli/index.js");
-const { runCli } = await import(pathToFileURL(cliPath).href);
+const { runCli, parseArgs } = await import(pathToFileURL(cliPath).href);
 
 const args = process.argv.slice(2);
-const [command, ...rest] = args;
 
 function fail(message) {
   process.stderr.write(`replay: ${message}\n`);
   process.exit(2);
 }
 
-function optionValue(name) {
-  const index = rest.indexOf(`--${name}`);
-  return index >= 0 ? rest[index + 1] : undefined;
+// Compare the whole invocation as the CLI itself parses it (last value wins for a
+// repeated option), so extra terms, extra filters or an overridden option never get
+// the recorded answer.
+function sameInvocation(recordedArgs) {
+  const actual = parseArgs(args);
+  const expected = parseArgs(recordedArgs);
+  const sameList = (a, b) => a.length === b.length && a.every((value, index) => value === b[index]);
+  const actualKeys = Object.keys(actual.options).sort();
+  const expectedKeys = Object.keys(expected.options).sort();
+  return actual.command === expected.command
+    && sameList(actual.positional, expected.positional)
+    && sameList(actualKeys, expectedKeys)
+    && expectedKeys.every((key) => actual.options[key] === expected.options[key]);
 }
 
-if (command === "search") {
-  const query = rest.find((value, index) => !value.startsWith("--") && !rest[index - 1]?.startsWith("--"));
-  const recorded = snapshot.search;
-  const sameOptions = Object.entries(recorded.options).every(([key, value]) => optionValue(key) === value);
-  if (query !== recorded.query || !sameOptions) {
-    fail(`no recorded response for this search. Recorded: search "${recorded.query}" ${Object.entries(recorded.options).map(([k, v]) => `--${k} ${v}`).join(" ")}`);
+const recordedSearch = ["search", snapshot.search.query, ...Object.entries(snapshot.search.options).flatMap(([key, value]) => [`--${key}`, value])];
+const recordedVerify = ["verify", "--text", snapshot.verify.text];
+
+if (args[0] === "search") {
+  if (!sameInvocation(recordedSearch)) {
+    fail(`no recorded response for this search. Recorded: search "${snapshot.search.query}" ${Object.entries(snapshot.search.options).map(([k, v]) => `--${k} ${v}`).join(" ")}`);
   }
-} else if (command === "verify") {
-  if (optionValue("text") !== snapshot.verify.text) {
+} else if (args[0] === "verify") {
+  if (!sameInvocation(recordedVerify)) {
     fail(`no recorded response for this text. Recorded: verify --text "${snapshot.verify.text}"`);
   }
 } else {

@@ -10,7 +10,7 @@
 
 사용자가 이 레포를 설치하거나 활용해 달라고 하면, 에이전트는 다음을 목표로 작업합니다.
 
-1. npm 패키지 `kcsc-standards-mcp`로 설치한다. 코드를 고쳐야 하면 저장소를 내려받아 빌드한다.
+1. 저장소를 내려받아 빌드해 설치한다(2.2). npm 패키지 `kcsc-standards-mcp`는 아직 게시되지 않았으므로, 게시된 뒤에만 npm으로 설치한다(2.1).
 2. 사용자의 MCP 클라이언트에 `kcsc-standards` 서버를 연결한다.
 3. `KCSC_API_KEY`를 안전하게 설정하도록 돕는다.
 4. 간단한 `kcsc search` 또는 MCP 도구 호출로 연결을 확인한다.
@@ -22,7 +22,9 @@
 
 ## 2. 설치 절차
 
-### 2.1 npm에서 설치
+### 2.1 npm에서 설치 (게시 후)
+
+`kcsc-standards-mcp`는 아직 npm에 게시되지 않았다(2026-12-18 확인). 게시 전에는 아래 명령이 `404 Not Found`로 실패하므로 2.2를 따른다.
 
 ```bash
 npm install -g kcsc-standards-mcp
@@ -53,7 +55,10 @@ git clone https://github.com/timetreess/KCSC-MCP-CLI.git
 cd KCSC-MCP-CLI
 npm ci
 npm run build
+npm link
 ```
+
+`npm link`는 `kcsc`, `kcsc-mcp`, `kcsc-mcp-http` 전역 명령을 만든다. 생략하면 `node dist/src/cli/index.js`로 실행한다.
 
 API 키는 저장소 루트 `.env`에 두거나 MCP 프로세스에 환경변수로 전달합니다.
 

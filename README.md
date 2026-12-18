@@ -8,46 +8,19 @@
 
 ## 빠른 시작
 
-Node.js 20 이상이 필요합니다. npm에서 설치하면 `kcsc`, `kcsc-mcp`, `kcsc-mcp-http` 명령이 생깁니다.
-
-```bash
-npm install -g kcsc-standards-mcp
-```
-
-npm 패키지로 쓸 때는 API 키를 환경변수 `KCSC_API_KEY`로 전달하거나, `KCSC_ENV_FILE`에 `.env` 파일 경로를 지정합니다.
-
-```bash
-KCSC_API_KEY=발급받은_키 kcsc search "터널 방수"
-```
-
-MCP 클라이언트에는 다음 서버를 등록합니다. 전역 설치 없이 `npx`로 실행합니다.
-
-```json
-{
-  "mcpServers": {
-    "kcsc-standards": {
-      "command": "npx",
-      "args": ["-y", "-p", "kcsc-standards-mcp", "kcsc-mcp"],
-      "env": {
-        "KCSC_API_KEY": "발급받은_키"
-      }
-    }
-  }
-}
-```
-
-### 저장소에서 설치
-
-코드를 고치거나 게시 전 버전을 쓸 때는 저장소에서 빌드합니다.
+Node.js 20 이상이 필요합니다. npm 패키지(`kcsc-standards-mcp`)는 아직 npm에 게시되지 않았으므로(2026-12-18 확인), 지금은 저장소에서 빌드해 설치합니다.
 
 ```bash
 git clone https://github.com/timetreess/KCSC-MCP-CLI.git
 cd KCSC-MCP-CLI
 npm ci
 npm run build
+npm link
 ```
 
-저장소 루트에 `.env`를 만들고 발급받은 키를 설정합니다. `.env`는 Git에 포함되지 않습니다.
+`npm link`는 빌드한 저장소를 전역 명령으로 연결해 `kcsc`, `kcsc-mcp`, `kcsc-mcp-http` 명령을 만듭니다. 전역 명령이 필요 없으면 이 단계는 건너뛰고 `node dist/src/cli/index.js`로 실행하면 됩니다. 연결을 풀 때는 `npm uninstall -g kcsc-standards-mcp`를 실행합니다.
+
+저장소 루트에 `.env`를 만들고 발급받은 키를 설정합니다. `.env`는 Git에 포함되지 않으며, `npm link`로 만든 명령도 다른 폴더에서 이 파일을 읽습니다.
 
 ```text
 KCSC_API_KEY=발급받은_키
@@ -56,6 +29,8 @@ KCSC_API_KEY=발급받은_키
 CLI 검색:
 
 ```bash
+kcsc search "터널 방수"
+# npm link를 건너뛰었다면
 node dist/src/cli/index.js search "터널 방수"
 ```
 
@@ -70,7 +45,7 @@ node dist/src/cli/index.js search "터널 방수"
 - 분류경로: 설계기준 > 공통편 > 지반 설계기준
 ```
 
-저장소에서 설치했다면 MCP 클라이언트에 저장소 경로를 실제 경로로 바꿔 다음 서버를 등록합니다.
+MCP 클라이언트에는 저장소 경로를 실제 경로로 바꿔 다음 서버를 등록합니다.
 
 ```json
 {
@@ -87,6 +62,31 @@ node dist/src/cli/index.js search "터널 방수"
 ```
 
 KCSC 기준 검색은 승인된 API 키가 필요합니다. `.env`를 쓰지 않으려면 MCP 설정의 `env`에 `KCSC_API_KEY`를 직접 전달할 수 있습니다. API 키를 저장소나 커밋에 넣지 마세요.
+
+### npm 게시 후
+
+npm에 게시된 뒤에는 저장소 없이 설치할 수 있습니다. 게시 전에는 아래 명령이 `404 Not Found`로 실패합니다.
+
+```bash
+npm install -g kcsc-standards-mcp
+KCSC_API_KEY=발급받은_키 kcsc search "터널 방수"
+```
+
+npm 패키지로 쓸 때는 API 키를 환경변수 `KCSC_API_KEY`로 전달하거나, `KCSC_ENV_FILE`에 `.env` 파일 경로를 지정합니다. MCP 클라이언트에는 전역 설치 없이 `npx`로 등록할 수 있습니다.
+
+```json
+{
+  "mcpServers": {
+    "kcsc-standards": {
+      "command": "npx",
+      "args": ["-y", "-p", "kcsc-standards-mcp", "kcsc-mcp"],
+      "env": {
+        "KCSC_API_KEY": "발급받은_키"
+      }
+    }
+  }
+}
+```
 
 ---
 
