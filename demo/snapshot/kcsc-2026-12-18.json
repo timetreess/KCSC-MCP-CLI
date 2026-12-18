@@ -1,0 +1,204 @@
+{
+  "_about": [
+    "KCSC OpenAPI responses captured on 2026-12-18 (KST) through this project's MCP server (search_standard, get_standard, verify_citation), for replaying the README demo where the KCSC API is unreachable.",
+    "Only what the demo commands need is kept: one search result, the CodeList entry of the cited code, and section 3.2.1 of KDS 21 30 00.",
+    "KDS 21 30 15 is absent on purpose: verify_citation against the full current CodeList returned code-not-found for it on 2026-12-18 (see recorded.verify_citation).",
+    "Re-check with: node demo/check-snapshot.mjs"
+  ],
+  "capturedAt": "2026-12-18T11:43:50.531Z",
+  "search": {
+    "query": "가설흙막이",
+    "options": {
+      "type": "KDS",
+      "limit": "3"
+    },
+    "results": [
+      {
+        "standardType": "KDS",
+        "codeType": "KDS",
+        "code": "KDS 21 30 00",
+        "apiCode": "213000",
+        "fullCode": "10202130",
+        "name": "가설흙막이 설계기준",
+        "version": "2024",
+        "updateDate": "2024-09-30T08:30:00",
+        "sourceUrl": "https://kcsc.re.kr/OpenApi/CodeViewer/KDS/213000",
+        "parentPath": [
+          "설계기준",
+          "시설물편",
+          "가시설물 설계기준",
+          "10202130"
+        ],
+        "confidence": "근거 미확인",
+        "reason": [
+          "기준명 일치: 가설흙막이"
+        ]
+      }
+    ]
+  },
+  "metadata": [
+    {
+      "codeType": "KDS",
+      "code": "213000",
+      "fullCode": "10202130",
+      "name": "가설흙막이 설계기준",
+      "version": "2024",
+      "updateDate": "2024-09-30T08:30:00",
+      "listParentCodes": [
+        {
+          "name": "설계기준"
+        },
+        {
+          "name": "시설물편"
+        },
+        {
+          "name": "가시설물 설계기준"
+        },
+        {
+          "name": "10202130"
+        }
+      ]
+    }
+  ],
+  "documents": {
+    "KDS 21 30 00": {
+      "standardType": "KDS",
+      "codeType": "KDS",
+      "code": "KDS 21 30 00",
+      "apiCode": "213000",
+      "fullCode": "10202130",
+      "name": "가설흙막이 설계기준",
+      "version": "2024",
+      "updateDate": "2024-09-30T08:30:00",
+      "sourceUrl": "https://kcsc.re.kr/OpenApi/CodeViewer/KDS/213000",
+      "parentPath": [],
+      "confidence": "원문 직접 근거",
+      "evidenceGaps": [],
+      "sections": [
+        {
+          "sort": 78,
+          "title": "3.2.1 일반사항",
+          "level": 3,
+          "label": "3.2.1",
+          "html": "",
+          "text": "3.2.1 일반사항"
+        },
+        {
+          "sort": 79,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(1)",
+          "html": "",
+          "text": "(1) 가설흙막이 벽체의 안정검토 시 부재단면의 안정, 굴착저면의 안정성과 지하수 처리 등의 검토가 종합적으로 수행되어야 한다."
+        },
+        {
+          "sort": 80,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(2)",
+          "html": "",
+          "text": "(2) 흙막이 벽체의 종류, 지지구조, 지반조건 및 근접시공 여부 등을 고려하여 부재단면에 대한 안정성 검토를 수행하여야 한다."
+        },
+        {
+          "sort": 81,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(3)",
+          "html": "",
+          "text": "(3) 히빙(heaving) 및 보일링(boiling)에 대한 안정성 검토를 수행하여 굴착저면의 안정성을 확인하여야 한다. 단, 굴착저면 지층이 풍화암 이상의 단단한 지반으로 구성되어 있는 경우에는 히빙(heaving)과 보일링(boiling)에 대한 안정성 검토를 생략할 수 있다."
+        },
+        {
+          "sort": 82,
+          "title": "3.2.1 일반사항",
+          "level": 5,
+          "label": "①",
+          "html": "",
+          "text": "① 히빙(heaving) 검토는 하중 지반 지지력식에 의한 방법과 모멘트 평형에 의한 방법으로 구분된다."
+        },
+        {
+          "sort": 83,
+          "title": "3.2.1 일반사항",
+          "level": 5,
+          "label": "②",
+          "html": "",
+          "text": "② 히빙(heaving)에 대한 검토결과는 흙막이 벽체의 종류, 지반조건, 어떤 설계규정에 근거하느냐에 따라 차이를 보이므로 하중 지반 지지력식에 의한 방법과 모멘트 평형에 의한 방법으로 검토하고, 안전율이 작은 것을 채택하여 안정성을 평가하여야 한다."
+        },
+        {
+          "sort": 84,
+          "title": "3.2.1 일반사항",
+          "level": 5,
+          "label": "③",
+          "html": "",
+          "text": "③ 굴착깊이가 얕거나 수위차가 작은 경우(3.0m 미만)에는 보일링(boiling) 검토 시 유선망 해석 방식을 실시하거나, Terzaghi 간편식 또는 한계동수경사를 고려한 방법을 비교 검토하여 모두 만족하도록 한다."
+        },
+        {
+          "sort": 85,
+          "title": "3.2.1 일반사항",
+          "level": 5,
+          "label": "④",
+          "html": "",
+          "text": "④ 굴착깊이가 깊거나 다층지반을 굴착하는 경우에는 보일링(boiling) 검토 시 투수계수에 따라 침투수압이 변화되는 침투해석을 통한 안정성 검토를 실시하여야 한다."
+        },
+        {
+          "sort": 86,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(4)",
+          "html": "",
+          "text": "(4) 벽체의 근입깊이는 안정검토 시 안전율이 1.2 이상이 되어야 하며, 히빙(heaving)이나 보일링(boiling)에 대하여도 안정한 깊이로 설치하여야 한다."
+        },
+        {
+          "sort": 87,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(5)",
+          "html": "",
+          "text": "(5) 해석에 사용되는 지반정수는 지반조사 자료를 토대로 산정하여야 한다."
+        },
+        {
+          "sort": 88,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(6)",
+          "html": "",
+          "text": "(6) 각 조건의 설계 시 적용 안전율은 발주처의 기준을 우선하며, 별도의 기준이 없을 경우 표 3.2-1을 참조할 수 있다."
+        },
+        {
+          "sort": 89,
+          "title": "3.2.1 일반사항",
+          "level": 5,
+          "label": "표 3.2-1",
+          "html": "",
+          "text": "표 3.2-1 가설흙막이의 안전율\n조건\n| 안전율\n| 비고\n|\n지반의 지지력\n| 2.0\n| 극한지지력에 대하여\n|\n활동\n| 1.5\n| 활동력(슬라이딩)에 대하여\n|\n전도\n| 2.0\n| 저항모멘트와 전도모멘트의 비\n|\n사면안정\n| 1.1\n| 1년 미만 단기안정성\n|\n근입깊이\n| 1.2\n| 수동 및 주동토압에 의한 모멘트 비\n|\n굴착저부의 안정\n| 보일링\n| 가설\n(단기)\n| 1.5\n| 사질토 대상\n단기는 굴착시점을 기준으로 2년 미만임\n|\n영구\n(장기)\n| 2.0\n|\n히빙\n| 1.5\n| 점성토\n|\n지반앵커\n| 사용기간 2년 미만\n| 1.5\n| 인발저항에 대한 안전율\n|\n사용기간 2년 이상\n| 2.5\n|"
+        },
+        {
+          "sort": 90,
+          "title": "3.2.1 일반사항",
+          "level": 4,
+          "label": "(7)",
+          "html": "",
+          "text": "(7) 흙막이 공사 시공 중 응력 변형 등의 계측결과가 설계 시 예측된 값보다 큰 경우 설계 내용을 재검토하여 굴착 중 및 굴착 완료 시의 안전성을 확보할 수 있어야 한다. 특히 지하수위 저하가 예측되거나 발생하는 경우 지하수 침투해석 등을 통하여 지반침하를 검토하고, 이에 대한 대책을 강구하여야 한다."
+        }
+      ]
+    }
+  },
+  "verify": {
+    "text": "흙막이 근입깊이 안전율은 KDS 21 30 00 표 3.2-1을 따른다. 보일링 검토는 KDS 21 30 15 4.3에 따른다."
+  },
+  "recorded": {
+    "verify_citation": [
+      {
+        "normalized": "KDS 21 30 00",
+        "exists": true,
+        "verificationLevel": "clause-found",
+        "clauseTitle": "3.2.1 일반사항",
+        "excerpt": "표 3.2-1 가설흙막이의 안전율 조건 | 안전율 | 비고 | 지반의 지지력 | 2.0 | 극한지지력에 대하여 | 활동 | 1.5 | 활동력(슬라이딩)에 대하여 | 전도 | 2.0 | 저항모멘트와 전도모멘트의 비 | 사면안정 | 1.1 | 1년 미만 단기안정성 | 근입깊이 | 1.2 | 수동 및 주동토압에 의한 모멘트 비 | 굴착저부의 안정 | 보일링 | 가설 (단기) | 1.5 | 사질토 대상 단기는 굴착시점을 기준으로 2년 미만임 | 영구 (장기) | 2.0 | 히빙 | 1.5 | 점성토 | 지반앵커 | 사용기간 2년 미만 | 1.5 | 인발저항에 대한 안전율 | 사용기간 2년 이상 | 2.5 |"
+      },
+      {
+        "normalized": "KDS 21 30 15",
+        "exists": false,
+        "verificationLevel": "code-not-found"
+      }
+    ]
+  }
+}
