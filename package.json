@@ -1,6 +1,7 @@
 {
   "name": "kcsc-standards-mcp",
   "version": "2.0.0",
+  "mcpName": "io.github.timetreess/kcsc-standards-mcp",
   "description": "KCSC Standards MCP/CLI for retrieving verifiable Korean construction standards evidence.",
   "type": "module",
   "main": "./dist/src/index.js",
@@ -14,7 +15,8 @@
   "bin": {
     "kcsc": "./dist/src/cli/index.js",
     "kcsc-mcp": "./dist/src/mcp/server.js",
-    "kcsc-mcp-http": "./dist/src/http/server.js"
+    "kcsc-mcp-http": "./dist/src/http/server.js",
+    "kcsc-standards-mcp": "./dist/src/mcp/server.js"
   },
   "files": [
     "dist/src",
