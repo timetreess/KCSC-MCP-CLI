@@ -31,6 +31,23 @@ When changing MCP tool results, update the output schemas in `src/mcp/schemas.ts
 rejects any `structuredContent` that fails its tool's declared schema, so a mismatch breaks the tool
 at runtime rather than silently shipping.
 
+## Releasing
+
+1. Set the same version in `package.json`, `package-lock.json` and `server.json` (both `version` fields).
+   `verify:package` fails when `package.json` and `server.json` disagree.
+2. Merge, then create the GitHub release. The Release workflow publishes the package to npm.
+3. Once that version is on npm, publish `server.json` to the
+   [MCP Registry](https://modelcontextprotocol.io/registry/quickstart) from the repository root:
+
+```bash
+mcp-publisher validate
+mcp-publisher login github
+mcp-publisher publish
+```
+
+The registry reads `mcpName` from the published npm version, so npm must come first. A published registry
+version cannot be edited; metadata changes need a new version.
+
 ## Pull Request Guidelines
 
 1. Keep changes focused and evidence-oriented.
