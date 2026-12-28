@@ -75,6 +75,30 @@ await step("installed CLI version matches package manifest", () => {
   return version;
 });
 
+await step("server.json matches the installed package for the MCP Registry", () => {
+  const manifest = JSON.parse(readFileSync(join(installedRoot, "package.json"), "utf8"));
+  const server = JSON.parse(readFileSync(join(repoRoot, "server.json"), "utf8"));
+  // The registry reads mcpName from the published npm version and rejects any mismatch.
+  if (manifest.mcpName !== server.name) {
+    throw new Error(`mcpName "${manifest.mcpName}" differs from server.json name "${server.name}"`);
+  }
+  const npmPackage = server.packages.find((entry) => entry.registryType === "npm");
+  if (npmPackage?.identifier !== manifest.name) {
+    throw new Error(`server.json npm package "${npmPackage?.identifier}" differs from "${manifest.name}"`);
+  }
+  if (server.version !== manifest.version || npmPackage.version !== manifest.version) {
+    throw new Error(`server.json versions ${server.version}/${npmPackage.version} differ from ${manifest.version}`);
+  }
+  if (server.description.length > 100) {
+    throw new Error(`server.json description has ${server.description.length} characters; the limit is 100`);
+  }
+  // Registry clients run `npx <package>`, which needs a command named after the package.
+  if (manifest.bin?.[manifest.name] !== manifest.bin?.["kcsc-mcp"]) {
+    throw new Error(`bin "${manifest.name}" must start the same server as "kcsc-mcp"`);
+  }
+  return `${server.name} ${server.version}`;
+});
+
 await step("package ships only intended files", () => {
   const entries = readdirSync(installedRoot).sort();
   const unexpected = entries.filter((entry) => ![".env.example", "LICENSE", "README.md", "dist", "package.json"].includes(entry));

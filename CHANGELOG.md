@@ -14,6 +14,9 @@ First release published to npm as `kcsc-standards-mcp`. This major version group
 
 ### Added
 
+- MCP Registry metadata: `mcpName` in `package.json` and `server.json` for `io.github.timetreess/kcsc-standards-mcp`.
+- `kcsc-standards-mcp` command, the same stdio server as `kcsc-mcp`, so `npx -y kcsc-standards-mcp` starts the server.
+  With only differently named commands, npx could not tell which one to run.
 - KCSC responses are cached: CodeList and CodeViewer documents for 10 minutes, up to 100 documents (LRU), errors
   never. MCP tool calls now share in-flight requests too. They used to bypass sharing because every MCP call carries
   an abort signal, so each call downloaded the full CodeList and 30 concurrent agents drove KCSC into 15-second

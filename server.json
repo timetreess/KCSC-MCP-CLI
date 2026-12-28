@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.timetreess/kcsc-standards-mcp",
+  "title": "KCSC Standards (KDS/KCS)",
+  "description": "Unofficial MCP server for Korean construction standards (KDS/KCS): search, clauses, citation checks",
+  "repository": {
+    "url": "https://github.com/timetreess/KCSC-MCP-CLI",
+    "source": "github"
+  },
+  "version": "2.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "kcsc-standards-mcp",
+      "version": "2.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KCSC_API_KEY",
+          "description": "KCSC OpenAPI key issued by the Korea Construction Standards Center (kcsc.re.kr)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

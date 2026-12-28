@@ -8,7 +8,7 @@
 
 ## 빠른 시작
 
-Node.js 20 이상이 필요합니다. npm 패키지(`kcsc-standards-mcp`)는 아직 npm에 게시되지 않았으므로(2026-12-18 확인), 지금은 저장소에서 빌드해 설치합니다.
+Node.js 20 이상이 필요합니다. 아래는 저장소에서 빌드해 설치하는 방법입니다. 저장소 없이 npm 패키지로 설치하려면 [npm으로 설치](#npm으로-설치)를 보세요.
 
 ```bash
 git clone https://github.com/timetreess/KCSC-MCP-CLI.git
@@ -63,9 +63,9 @@ MCP 클라이언트에는 저장소 경로를 실제 경로로 바꿔 다음 서
 
 KCSC 기준 검색은 승인된 API 키가 필요합니다. `.env`를 쓰지 않으려면 MCP 설정의 `env`에 `KCSC_API_KEY`를 직접 전달할 수 있습니다. API 키를 저장소나 커밋에 넣지 마세요.
 
-### npm 게시 후
+### npm으로 설치
 
-npm에 게시된 뒤에는 저장소 없이 설치할 수 있습니다. 게시 전에는 아래 명령이 `404 Not Found`로 실패합니다.
+npm 패키지 `kcsc-standards-mcp`로 저장소 없이 설치할 수 있습니다. 아래 명령이 `404 Not Found`로 실패하면 패키지가 아직 npm에 게시되지 않은 것이므로, 위의 저장소 설치를 사용합니다.
 
 ```bash
 npm install -g kcsc-standards-mcp
